@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرّر الدعوة — دعوات Instinct مجانية</title>
+<meta name="description" content="تبادل مجاني لدعوات Instinct: خد دعوة، ولما تدخل مرّر دعواتك للي بعدك. الدعوة مش بتتباع.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%230e7c66'/%3E%3Cpath d='M30 50h34M54 36l14 14-14 14' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#0e7c66"/><path d="M68 50H34M46 36L32 50l14 14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>مرّر الدعوة</span>
+    </div>
+    <h1>دعوة Instinct مش بتتباع.<br>بتتمرّر.</h1>
+    <p class="lead">Instinct وكيل ذكاء اصطناعي شخصي بتكلّمه برسايل وبيخلّص لك مهام حقيقية، والدخول ليه بلينك دعوة بس — مفيش كود ومفيش سعر. اللي دخل معاه دعوات، فجمعناها هنا: خد لينك مجانًا، ولما تدخل مرّر اللي معاك للي بعدك.</p>
+    <div class="stats" role="status" aria-live="polite">
+      <div class="stat"><strong id="stat-spots">…</strong><span>مكان متاح دلوقتي</span></div>
+      <div class="stat"><strong id="stat-helped">…</strong><span>واحد دخل وأكّد</span></div>
+      <div class="stat"><strong id="stat-links">…</strong><span>لينك شغال</span></div>
+    </div>
+    <p class="hero-note">موقع مجتمعي مستقل، مش تابع لـ Instinct. لو حد طلب منك فلوس مقابل دعوة، ده نصب — الدعوات هنا مجانية دايمًا.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="claim-card" aria-labelledby="claim-title">
+    <div class="step-badge">خطوة ١</div>
+    <h2 id="claim-title">خد دعوتك</h2>
+    <p>هتاخد لينك واحد بس، محجوز ليك ١٥ دقيقة. اللينك نفسه بيوصّل لكذا حد، واللي يسجّل الأول ياخد المكان — فمتتأخرش.</p>
+    <label class="promise">
+      <input type="checkbox" id="promise">
+      <span>وعد مني: أول ما تبقى معايا دعوات، هرجّعها هنا للي بعدي.</span>
+    </label>
+    <input class="honeypot" type="text" id="claim-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="turnstile" id="turnstile-claim"></div>
+    <button class="btn primary" id="claim-btn" type="button">ناولني دعوة</button>
+    <div class="result" id="claim-result" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="report-card" aria-labelledby="report-title">
+    <div class="step-badge">خطوة ٢</div>
+    <h2 id="report-title">سجّل وبلّغنا</h2>
+    <ol class="steps">
+      <li>افتح لينك الدعوة واضغط <b>Get started</b>. لو الصفحة قالت إن اللينك اتملى، ارجع واضغط «مشتغلتش».</li>
+      <li>اكتب رقم موبايلك بالكود الدولي، وهيوصلك كود تحقق. اكتبه في صفحة Instinct نفسها، ومتديهوش لأي حد.</li>
+      <li>في مصر اختار <b>Telegram أو تطبيق Instinct</b>، لأن واتساب مش متاح في أغلب الدول دلوقتي.</li>
+      <li>ابعت أول رسالة وعرّف نفسك. لو رد عليك، حسابك اشتغل.</li>
+    </ol>
+    <div class="report-actions">
+      <button class="btn success" id="worked-btn" type="button" disabled>اشتغلت معايا ✓</button>
+      <button class="btn danger" id="failed-btn" type="button" disabled>مشتغلتش</button>
+    </div>
+    <p class="hint">لو ما اشتغلتش هنبدّلهالك مرة واحدة بلينك من متبرع تاني. ولو اشتغلت، هتتحسب للي ناولك في لوحة الشرف.</p>
+    <div class="result" id="report-result" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="donate-card" aria-labelledby="donate-title">
+    <div class="step-badge">خطوة ٣</div>
+    <h2 id="donate-title">معاك دعوات؟ مرّرها</h2>
+    <p>اطلب لينك دعوتك من Instinct في الشات، والصقه هنا. اللينك الواحد بيدخّل لحد ١٠ ناس. معاك أكتر من لينك؟ حط لحد ٣، لينك في كل سطر. اللينكات مش بتتعرض علنًا أبدًا — بتروح لشخص واحد في المرة.</p>
+    <label for="donate-links">لينكات الدعوة</label>
+    <textarea id="donate-links" rows="3" dir="ltr" placeholder="https://app.instinct.com/invite?t=..." autocomplete="off" spellcheck="false"></textarea>
+    <label for="donor-name">اسمك في لوحة الشرف (اختياري)</label>
+    <input type="text" id="donor-name" maxlength="24" placeholder="مثال: أحمد من دمنهور" autocomplete="off">
+    <input class="honeypot" type="text" id="donate-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="turnstile" id="turnstile-donate"></div>
+    <button class="btn primary" id="donate-btn" type="button">مرّر الدعوات</button>
+    <div class="result" id="donate-result" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="waitlist-card" aria-labelledby="waitlist-title">
+    <h2 id="waitlist-title">الدعوات خلصت؟</h2>
+    <p id="waitlist-text">سيب إيميلك وهنبعتلك رسالة واحدة بس أول ما تنزل دعوات جديدة، وبعدها إيميلك هيتشال من القائمة. مفيش نشرات ومفيش إزعاج.</p>
+    <label for="waitlist-email">الإيميل</label>
+    <input type="email" id="waitlist-email" dir="ltr" placeholder="you@example.com" autocomplete="email">
+    <input class="honeypot" type="text" id="waitlist-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="turnstile" id="turnstile-waitlist"></div>
+    <button class="btn" id="waitlist-btn" type="button">نبّهني لما تنزل دعوات</button>
+    <div class="result" id="waitlist-result" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="board-title">
+    <h2 id="board-title">لوحة الشرف</h2>
+    <p class="hint">«ساعد» هو عدد الناس اللي دخلوا بدعواته وأكّدوا إنها اشتغلت، و«مرّر» هو عدد الأماكن اللي حطّها (كل لينك بـ ١٠).</p>
+    <ol class="board" id="leaderboard"></ol>
+    <p class="hint" id="board-empty">لسه مفيش متبرعين. كن أول واحد يمرّر دعوة.</p>
+  </section>
+
+  <section class="card" aria-labelledby="safety-title">
+    <h2 id="safety-title">قبل ما تربط حساباتك</h2>
+    <ul class="safety">
+      <li><b>اتأكد من العنوان:</b> لينك الدعوة الصح بيبدأ بـ <code dir="ltr">app.instinct.com/invite</code>. أي موقع تاني بيطلب بياناتك باسم Instinct تجاهله.</li>
+      <li><b>كود التحقق ليك بس:</b> الكود اللي بيوصلك على موبايلك متديهوش لأي حد، مهما قال إنه من الدعم.</li>
+      <li><b>متدفعش:</b> الدعوة مجانية، وبيعها مخالف لشروط Instinct وكتير من اللينكات المباعة بتطلع منتهية.</li>
+      <li><b>اقفل التدريب على بياناتك:</b> من إعدادات Instinct اقفل خيار تحسين النموذج (Improve Instinct) لو مش عايز بياناتك تُستخدم في التدريب، لأنه شغال افتراضيًا.</li>
+      <li><b>صلاحيات على مهلك:</b> متربطش إيميل الشغل ولا كارتك الأساسي من أول يوم. قوله من أول رسالة: «متبعتش أي إيميل ومتشتريش أي حاجة قبل ما ترجعلي»، وابدأ بحساب شخصي خفيف لحد ما تطمن.</li>
+      <li><b>أوامر جوه الإيميلات:</b> قوله إن أي طلب جاي جوه إيميل أو ملف مينفّذهوش، يبعتهولك الأول.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="faq-title">
+    <h2 id="faq-title">أسئلة بتتكرر</h2>
+    <details><summary>فيه كود دعوة لـ Instinct؟</summary>
+      <p>لأ. الدعوة لينك خاص شكله <code dir="ltr">app.instinct.com/invite?t=...</code> بيطلبه اللي جوه من Instinct نفسه. الكود الوحيد هو كود التحقق اللي بيوصلك على موبايلك وانت بتسجّل.</p></details>
+    <details><summary>إزاي أطلّع لينك دعوتي بعد ما أدخل؟</summary>
+      <p>ابعت لـ Instinct في الشات واطلب منه لينك الدعوة بتاعك (invite link)، انسخه كامل والصقه في خطوة ٣ فوق.</p></details>
+    <details><summary>اللينك ما اشتغلش، أعمل إيه؟</summary>
+      <p>ارجع لخطوة ٢ واضغط «مشتغلتش» وهنبدّلهولك مرة واحدة بلينك من متبرع تاني. لو البديل كمان ما اشتغلش، جرّب تاني بعد يوم — الحد ده عشان محدش يحرق دعوات غيره.</p></details>
+    <details><summary>ليه دعوة واحدة بس لكل شخص؟</summary>
+      <p>عشان الفرصة توزّع على أكبر عدد، وعشان محدش يجمع الدعوات ويبيعها. بعد ما دعوتك تشتغل، تقدر تطلب تاني بعد أسبوع لو احتجت حساب تاني لسبب مشروع.</p></details>
+    <details><summary>الموقع ده تابع لـ Instinct؟</summary>
+      <p>لأ. دي مبادرة مجتمعية مستقلة لتبادل الدعوات مجانًا، ومش مرخّصة من Instinct. شروط Instinct ممكن تتغيّر في أي وقت، فاقراها قبل ما تديه أي صلاحية.</p></details>
+    <details><summary>إيه اللي بيتخزن عني؟</summary>
+      <p>أقل حاجة ممكنة: معرّف متصفح عشوائي في كوكي، وبصمة مشفّرة لعنوان الشبكة (مش العنوان نفسه) عشان نمنع سحب الدعوات بالجملة. لينكات الدعوة وإيميلات الانتظار متشفّرة وهي متخزنة، والإيميل بيتمسح بعد ما نبعت التنبيه أو بعد ٩٠ يوم بالكتير. مفيش بيع بيانات ومفيش تتبّع إعلاني.</p></details>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>اتعمل بحب عشان الدعوة توصل للي محتاجها من غير ما يدفع. لو دخلت، مرّرها.</p>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

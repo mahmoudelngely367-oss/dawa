@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة مرّر الدعوة</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="wrap" style="padding-top:28px">
+  <section class="card">
+    <h2>لوحة الإدارة</h2>
+    <p class="hint">التوكن بيقعد في ذاكرة الصفحة بس ومش بيتحفظ في المتصفح. اقفل الصفحة لما تخلص.</p>
+    <label for="admin-token">ADMIN_TOKEN</label>
+    <input type="password" id="admin-token" dir="ltr" autocomplete="off">
+    <button class="btn primary" id="load-btn" type="button">عرض الإحصائيات</button>
+    <div class="result" id="admin-result" aria-live="polite"></div>
+    <pre id="admin-stats" dir="ltr" style="text-align:left;overflow:auto;background:#0b3d33;color:#d8efe7;border-radius:12px;padding:14px;font-size:13px"></pre>
+  </section>
+
+  <section class="card">
+    <h2>زرع دعوات أولية</h2>
+    <label for="seed-links">لينكات (لينك في كل سطر، لحد ٢٠)</label>
+    <textarea id="seed-links" rows="4" dir="ltr" placeholder="https://app.instinct.com/invite?t=..."></textarea>
+    <label for="seed-name">اسم المتبرع الظاهر</label>
+    <input type="text" id="seed-name" maxlength="24" placeholder="صاحب الموقع">
+    <button class="btn" id="seed-btn" type="button">إضافة الدعوات</button>
+  </section>
+
+  <section class="card">
+    <h2>سحب لينك من التداول</h2>
+    <label for="retire-id">معرّف اللينك (id) أو أول ٨ حروف من بصمته</label>
+    <input type="text" id="retire-id" dir="ltr" autocomplete="off">
+    <button class="btn danger" id="retire-btn" type="button">سحب اللينك</button>
+    <button class="btn" id="purge-btn" type="button">تنظيف الحجوزات والبيانات المنتهية</button>
+  </section>
+</main>
+<script src="/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@vercel/blob": "^3.0.0",
+    "pg": "^8.13.0"
+  },
+  "description": "Arabic RTL free Instinct invite exchange (original implementation)",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "instinct-invites",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/core.test.js"
+  },
+  "version": "1.0.0"
+}
